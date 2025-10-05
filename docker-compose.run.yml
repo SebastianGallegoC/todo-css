@@ -1,0 +1,9 @@
+
+
+services:
+  web:
+    image: gallegoc/todo-css:1.0.0   
+    ports:
+      - "8080:80"
+    container_name: todo-web-run
+    restart: unless-stopped

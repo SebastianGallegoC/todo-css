@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>ToDo Client – CSS</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="container">
+      <h1>To Do List - CSS</h1>
+    </header>
+
+    <main class="container grid">
+      <section class="card">
+        <h2>Listar todos</h2>
+        <button id="btnList">GET /todos</button>
+      </section>
+
+      <section class="card">
+        <h2>Consultar por ID</h2>
+        <label for="getId">ID</label>
+        <input id="getId" placeholder="ej: 1" />
+        <button id="btnGet">GET /todos/{id}</button>
+      </section>
+
+      <section class="card" id="createSection">
+        <h2>Crear tarea</h2>
+
+        <label for="createTitle">Título</label>
+        <input id="createTitle" type="text" placeholder="Ingrese el titulo" />
+
+        <label for="createDescription">Descripción</label>
+        <textarea
+          id="createDescription"
+          rows="4"
+          placeholder="Ingrese la descripción"
+        ></textarea>
+
+        <label for="createPriority">Prioridad (número)</label>
+        <input
+          id="createPriority"
+          type="number"
+          inputmode="numeric"
+          placeholder="Ingrese la prioridad"
+          min="1"
+          max="3"
+        />
+
+        <button id="btnCreate">Crear tarea (POST)</button>
+      </section>
+
+      <section class="card" id="updateSection">
+        <h2>Actualizar tarea</h2>
+
+        <label for="updateId">ID</label>
+        <input id="updateId" placeholder="Ingrese el ID de la tarea que quiera atualizar" />
+
+        <label for="updateTitle">Título (opcional)</label>
+        <input
+          id="updateTitle"
+          type="text"
+          placeholder="Nuevo título (dejar vacío para no cambiar)"
+        />
+
+        <label for="updateDescription">Descripción (opcional)</label>
+        <textarea
+          id="updateDescription"
+          rows="4"
+          placeholder="Nueva descripción (dejar vacío para no cambiar)"
+        ></textarea>
+
+        <label for="updateIsCompleted">Estado (opcional)</label>
+        <select id="updateIsCompleted">
+          <option value="__nochange__" selected>— sin cambio —</option>
+          <option value="true">Completada (true)</option>
+          <option value="false">Pendiente (false)</option>
+        </select>
+
+        <label for="updatePriority">Prioridad (número, opcional)</label>
+        <input
+          id="updatePriority"
+          type="number"
+          inputmode="numeric"
+          placeholder="Ej: 1 (dejar vacío para no cambiar)"
+          min="1"
+          max="3"
+        />
+
+        <button id="btnUpdate">Actualizar (PUT)</button>
+      </section>
+
+      <section class="card">
+        <h2>Eliminar</h2>
+        <label for="deleteId">ID</label>
+        <input id="deleteId" placeholder="Ingrese el ID de la tarea que quiera eliminar" />
+        <button id="btnDelete">DELETE /todos/{id}</button>
+      </section>
+
+      <section class="card col-span-2">
+        <h2>Resultado</h2>
+        <div class="meta">
+          <span id="status" class="badge">status: –</span>
+          <span id="timing" class="muted"></span>
+        </div>
+
+        <h3>Respuesta JSON</h3>
+        <pre id="output">—</pre>
+
+        <h3>cURL equivalente</h3>
+        <pre id="curl">—</pre>
+      </section>
+    </main>
+
+    <script src="./index.js"></script>
+  </body>
+</html>
